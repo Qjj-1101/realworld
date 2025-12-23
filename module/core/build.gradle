@@ -1,0 +1,29 @@
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    
+    // Lombok 依赖
+    compileOnly 'org.projectlombok:lombok:1.18.24'
+    annotationProcessor 'org.projectlombok:lombok:1.18.24'
+
+    //新增数据库支持
+    // 1. Spring Data JPA: 负责将对象映射到数据库表
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // 2. H2 Database: 一个轻量级的内存数据库，不需要安装，随程序启动
+    runtimeOnly 'com.h2database:h2'
+
+    // 用于密码加密 (BCrypt)
+    implementation 'org.springframework.security:spring-security-crypto'
+
+    // 新增：JWT 支持
+    implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
+
+
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.2'
+}
+
+test {
+    useJUnitPlatform()
+}
